@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>¿Quieres Ser Mi Novia?</title>
+    <!-- Fuentes optimizadas -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Fondo animado de corazones -->
+    <div class="corazones-bg"></div>
+
+    <div class="contenedor">
+        <div class="tarjeta">
+            <h1>¿Quieres ser...</h1>
+            <div class="lista-apodos">
+                <p>Mi Loba 🐺</p>
+                <p>Mi Chava 💖</p>
+                <p>Mi Tilina ✨</p>
+                <p>Mi Polla 🐥</p>
+                <p>Mi Media Naranja 🍊</p>
+                <p>Dueña De Mis Quincenas 💵</p>
+                <p>Futura Madre De Mis Hijos 👶</p>
+            </div>
+            <h2 class="pregunta-final">...Mi Novia? 🌹</h2>
+            
+            <div class="botones">
+                <button id="btn-si" onclick="aceptar()">¡SÍ! 🥰</button>
+                <!-- ontouchstart es la clave para que escape en celulares -->
+                <button id="btn-no" onmouseover="moverBoton(this)" ontouchstart="moverBoton(this)" onclick="moverBoton(this)">No 😢</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function moverBoton(boton) {
+            // Restringimos el movimiento dentro de la pantalla visible del celular
+            const padding = 30;
+            const x = Math.random() * (window.innerWidth - boton.offsetWidth - padding);
+            // Evitamos que se mueva demasiado arriba o abajo para que no se salga de la pantalla
+            const y = Math.random() * (window.innerHeight - boton.offsetHeight - padding);
+            
+            boton.style.position = 'fixed'; // Fixed funciona mejor en pantallas móviles
+            boton.style.left = `${Math.max(padding, x)}px`;
+            boton.style.top = `${Math.max(padding, y)}px`;
+            boton.style.zIndex = '9999'; // Asegura que quede por encima de todo al moverse
+        }
+
+        function aceptar() {
+            alert('¡SABÍA QUE DIRÍAS QUE SÍ! ❤️ ¡Oficialmente somos novios! 🥰🌹');
+        }
+    </script>
+</body>
+</html>
